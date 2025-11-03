@@ -1,0 +1,32 @@
+;; Cargar estructura del sistema
+(load "C:\\Users\\ramon\\Desktop\\clips2\\act3\\templates.clp")
+(load "C:\\Users\\ramon\\Desktop\\clips2\\act3\\rules.clp")
+(load "C:\\Users\\ramon\\Desktop\\clips2\\act3\\facts.clp")
+
+;; Inicializar hechos base
+(reset)
+
+;; Prueba 1: Stock insuficiente (iPhone15, qty > stock)
+(assert (orden-compra (customer-id 103)(item-tipo smartphone)(marca apple)(modelo "iPhone15")(qty 25)(pago-tipo contado)))
+(run)
+(reset)
+
+;; Prueba 2: Tarjeta no registrada (cliente 101 usa Santander)
+(assert (orden-compra (customer-id 101)(item-tipo smartphone)(marca samsung)(modelo "Note21")(qty 1)(pago-tipo tarjeta)(banco-tarjeta santander)))
+(run)
+(reset)
+
+;; Prueba 3: Recomendación por liquidación (iPhone15 en stock)
+(assert (orden-compra (customer-id 102)(item-tipo smartphone)(marca samsung)(modelo "Note21")(qty 1)(pago-tipo contado)))
+(run)
+(reset)
+
+;; Prueba 4: Oferta Apple + banco preferido
+(assert (orden-compra (customer-id 101)(item-tipo computador)(marca apple)(modelo "MacBookPro")(qty 1)(pago-tipo tarjeta)(banco-tarjeta banamex)))
+(run)
+(reset)
+
+;; Prueba 5: Recomendación monitor externo (compra Dell)
+(assert (orden-compra (customer-id 103)(item-tipo computador)(marca dell)(modelo "XPS15")(qty 1)(pago-tipo contado)))
+(run)
+(reset)

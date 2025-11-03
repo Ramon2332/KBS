@@ -1,0 +1,14 @@
+;; prueba.clp
+(load "C:\\Users\\ramon\\Desktop\\clips2\\act4\\templates.clp")
+(load "C:\\Users\\ramon\\Desktop\\clips2\\act4\\reglas.clp")
+(reset)
+
+
+(assert (monkey-pos (lugar ventana)) 
+        (box-pos (lugar puerta)) 
+        (banana-pos (lugar centro)) 
+        (monkey-height (altura piso)) 
+        (has-banana (estado no)))
+(run)
+(reset)
+
